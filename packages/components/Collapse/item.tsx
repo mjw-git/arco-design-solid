@@ -1,5 +1,6 @@
 import {
   createEffect,
+  createMemo,
   createSignal,
   on,
   ParentComponent,
@@ -32,7 +33,7 @@ const CollapseItem: ParentComponent<CollapseItemProps> = props => {
   const getEventListeners = useKeyboardEvent();
   let contentRef: HTMLDivElement | undefined;
 
-  const isExpanded = () => ctx.activeKeys().indexOf(local.name) > -1;
+  const isExpanded = createMemo(() => ctx.activeKeys().indexOf(local.name) > -1);
   const destroyOnHide = () =>
     'destroyOnHide' in props ? local.destroyOnHide : ctx.destroyOnHide();
   const mountOnEnter = () =>
