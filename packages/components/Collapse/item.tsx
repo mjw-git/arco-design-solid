@@ -34,7 +34,7 @@ const CollapseItem: ParentComponent<CollapseItemProps> = props => {
     onKeyDown: e => {
       if (e.key === ' ' && e.target === e.currentTarget && !local.disabled) {
         e.preventDefault();
-        ctx.onToggle(local.name, e);
+        if (!e.repeat) ctx.onToggle(local.name, e);
       }
     },
   });
