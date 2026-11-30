@@ -106,7 +106,12 @@ const Alert: Component<AlertProps> = props => {
             <div class={`${BASE_PREFIX}-action`}>{local.action}</div>
           </Show>
           <Show when={closable()}>
-            <button type="button" onClick={onHandleClose} class={`${BASE_PREFIX}-close-btn`}>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={onHandleClose}
+              class={`${BASE_PREFIX}-close-btn`}
+            >
               {local.closeElement || <IconClose />}
             </button>
           </Show>
