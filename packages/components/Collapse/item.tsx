@@ -43,8 +43,7 @@ const CollapseItem: ParentComponent<CollapseItemProps> = props => {
   const isExpanded = createMemo(() => ctx.activeKeys().indexOf(local.name) > -1);
   const destroyOnHide = () =>
     'destroyOnHide' in props ? local.destroyOnHide : ctx.destroyOnHide();
-  const mountOnEnter = () =>
-    'destroyOnHide' in props ? local.destroyOnHide : ctx.destroyOnHide() || ctx.lazyload();
+  const mountOnEnter = () => destroyOnHide() || ctx.lazyload();
   const icon = () =>
     local.showExpandIcon === false
       ? null
