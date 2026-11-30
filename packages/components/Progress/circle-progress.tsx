@@ -105,7 +105,14 @@ export default function CircleProgress(props: InnerProgressProps) {
   const dom = () => {
     if (size() === 'mini' && props.status === 'success' && props.type === 'circle') {
       return (
-        <div class={`${cls}-wrapper`} style={{ width: `${width()}px`, height: `${width()}px` }}>
+        <div
+          class={`${cls}-wrapper`}
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent()}
+          style={{ width: `${width()}px`, height: `${width()}px` }}
+        >
           <IconCheck style={{ 'font-size': `${width() - 2}px`, color: color() }} />
         </div>
       );
