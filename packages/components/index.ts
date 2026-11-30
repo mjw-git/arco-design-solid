@@ -26,7 +26,17 @@ import Anchor from './Anchor';
 import Message from './Message';
 import Popover from './Popover';
 import Slider from './Slider';
+import Alert from './Alert';
+import Spin from './Spin';
+import Progress from './Progress';
+import Card from './Card';
+import Collapse from './Collapse';
 export {
+  Alert,
+  Spin,
+  Progress,
+  Card,
+  Collapse,
   Slider,
   Popover,
   Message,
