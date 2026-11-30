@@ -125,6 +125,28 @@ const getRoutes = (t: i18n.Translator<i18n.BaseRecordDict, string>, lang: string
             },
             {
               level: 1,
+              path: '/card',
+              key: 'card',
+              name: t('routes.card'),
+              component: lazy(() => {
+                return new Promise(resolve => {
+                  resolve(import(`../../packages/components/Card/README${suffix}.md`));
+                });
+              }),
+            },
+            {
+              level: 1,
+              path: '/collapse',
+              key: 'collapse',
+              name: t('routes.collapse'),
+              component: lazy(() => {
+                return new Promise(resolve => {
+                  resolve(import(`../../packages/components/Collapse/README${suffix}.md`));
+                });
+              }),
+            },
+            {
+              level: 1,
               path: '/tag',
               key: 'tag',
               name: t('routes.tag'),
@@ -237,12 +259,45 @@ const getRoutes = (t: i18n.Translator<i18n.BaseRecordDict, string>, lang: string
           items: [
             {
               level: 1,
+              path: '/alert',
+              key: 'alert',
+              name: t('routes.alert'),
+              component: lazy(() => {
+                return new Promise(resolve => {
+                  resolve(import(`../../packages/components/Alert/README${suffix}.md`));
+                });
+              }),
+            },
+            {
+              level: 1,
               path: '/message',
               key: 'message',
               name: t('routes.message'),
               component: lazy(() => {
                 return new Promise(resolve => {
                   resolve(import(`../../packages/components/Message/README${suffix}.md`));
+                });
+              }),
+            },
+            {
+              level: 1,
+              path: '/progress',
+              key: 'progress',
+              name: t('routes.progress'),
+              component: lazy(() => {
+                return new Promise(resolve => {
+                  resolve(import(`../../packages/components/Progress/README${suffix}.md`));
+                });
+              }),
+            },
+            {
+              level: 1,
+              path: '/spin',
+              key: 'spin',
+              name: t('routes.spin'),
+              component: lazy(() => {
+                return new Promise(resolve => {
+                  resolve(import(`../../packages/components/Spin/README${suffix}.md`));
                 });
               }),
             },

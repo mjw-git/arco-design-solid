@@ -52,7 +52,9 @@ import IconExclamationCircleFill from './IconExclamationCircleFill';
 import IconCloseCircleFill from './IconCloseCircleFill';
 import IconSound from './IconSound';
 import IconMute from './IconMute';
+import IconExclamation from './IconExclamation';
 export {
+  IconExclamation,
   IconSound,
   IconMute,
   IconCloseCircleFill,
