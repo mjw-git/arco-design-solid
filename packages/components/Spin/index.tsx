@@ -37,8 +37,12 @@ const Spin: ParentComponent<SpinProps> = props => {
     on(
       () => local.loading,
       value => {
-        if (local.delay) {
+        if (!local.delay) return;
+        if (value) {
           debouncedSetLoading(value);
+        } else {
+          debouncedSetLoading.cancel();
+          setDelayedLoading(false);
         }
       }
     )
