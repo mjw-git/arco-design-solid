@@ -79,7 +79,7 @@ const Progress: Component<ProgressProps> = props => {
             {...innerProps()}
             pathStrokeColor={inner.trailColor}
             pathStrokeWidth={local.strokeWidth || 4}
-            width={local.width || 16}
+            width={typeof local.width === 'number' ? local.width : 16}
             strokeWidth={local.strokeWidth || 4}
           />
         </Match>
