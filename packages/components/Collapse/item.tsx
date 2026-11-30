@@ -30,7 +30,14 @@ const CollapseItem: ParentComponent<CollapseItemProps> = props => {
     'showExpandIcon',
   ]);
   const ctx = useContext(CollapseContext)!;
-  const getEventListeners = useKeyboardEvent();
+  const getEventListeners = useKeyboardEvent({
+    onKeyDown: e => {
+      if (e.key === ' ' && e.target === e.currentTarget && !local.disabled) {
+        e.preventDefault();
+        ctx.onToggle(local.name, e);
+      }
+    },
+  });
   let contentRef: HTMLDivElement | undefined;
 
   const isExpanded = createMemo(() => ctx.activeKeys().indexOf(local.name) > -1);
