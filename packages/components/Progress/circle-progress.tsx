@@ -62,7 +62,7 @@ export default function CircleProgress(props: InnerProgressProps) {
         <Show when={isLinearGradient()}>
           <defs>
             <linearGradient id={linearGradientId} x1="0" y1="1" x2="0" y2="0">
-              <For each={Object.keys(props.color as object).sort()}>
+              <For each={Object.keys(props.color as object).sort((a, b) => parseFloat(a) - parseFloat(b))}>
                 {key => (
                   <stop offset={key} stop-color={(props.color as Record<string, string>)[key]} />
                 )}
